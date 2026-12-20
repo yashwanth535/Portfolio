@@ -17,7 +17,7 @@ const Portfolio = () => {
   const [contactVisible, setContactVisible] = useState(false);
   const [particles, setParticles] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [projectFilter, setProjectFilter] = useState("major"); // "major" | "minor"
+  const [projectFilter, setProjectFilter] = useState("Featured Projects"); // "major" | "minor"
 
   const majorProjects = [
     {
@@ -26,7 +26,7 @@ const Portfolio = () => {
         "A local media player and web-based casting system for streaming and controlling videos across devices.",
       link: "https://zevio.yashwanth.online",
       githubRepo: "https://github.com/yashwanth535/zevio",
-      type: "major",
+      type: "Featured Projects",
       stack: [
         "Kotlin",
         "Android",
@@ -49,7 +49,7 @@ The project combines Android development, media processing, HTTP streaming, WebS
       vercellink: "https://print-ease-frontend.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/PrintEase-frontend",
       backendRepo: "https://github.com/yashwanth535/PrintEase-backend",
-      type: "major",
+      type: "Featured Projects",
       stack: ["React", "Express", "Stripe", "Socket.io"],
       body: `PrintEase is a full-stack MERN application that connects users with local print service vendors. On the frontend we used React with Tailwind and Vite, providing a smooth file-upload interface that uses Supabase-signed URLs for secure PDF transfer. Vendors manage incoming orders in real time within an Express dashboard, and we integrated Firebase Storage for storing and serving PDF documents.
 
@@ -62,11 +62,24 @@ On the backend, we built RESTful APIs in Express.js with JWT authentication for 
       vercellink: "https://insharex-frontend.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/InShareX-frontend",
       backendRepo: "https://github.com/yashwanth535/InShareX-backend",
-      type: "minor",
+      type: "Side Projects",
       stack: ["React", "WebRTC", "Socket.io"],
       body: `InShareX is a peer-to-peer file sharing service built with React, WebRTC, and WebSockets. The frontend implements chunked file transfer using the browser's WebRTC data channels for direct browser-to-browser transfers, and falls back to a secure Express-based relay server when peers cannot connect directly. A chat overlay lets users communicate during transfers, and transfer progress is tracked with live updates.
 
 On the backend, we use Node.js + Express to handle signaling via Socket.io and manage one-time download URLs. File metadata and user permissions are stored in MongoDB. We added transfer resume support and optional encryption for file chunks, ensuring high speed and security without requiring users to register or install an app.`,
+    },
+    {
+      name: "Kriya",
+      description: "Monitor the uptime and response time of your favorite URLs.",
+      link: "https://kriya.yashwanth.online",
+      vercellink: "https://kriya-frontend-ten.vercel.app/",
+      frontendRepo: "https://github.com/yashwanth535/Kriya-frontend",
+      backendRepo: "https://github.com/yashwanth535/Kriya-backend",
+      type: "Side Projects",
+      stack: ["Node.js", "node-cron", "Socket.io"],
+      body: `Kriya is a Node.js + Express monitoring tool with a React frontend built on Vite. It allows users to register URLs they want tracked, and runs scheduled health checks using node-cron on the backend to ping these endpoints at configurable intervals. We stored uptime/response metrics in MongoDB and expose them via REST APIs, which power a dynamic dashboard showing historical graphs.
+
+To deliver near real-time alerts, Kriya uses Socket.io for WebSocket notifications: when an endpoint goes down or exceeds a response threshold, users immediately see toast alerts on the frontend and can opt into email notifications.`,
     },
     {
       name: "Flavour Fusion",
@@ -76,7 +89,7 @@ On the backend, we use Node.js + Express to handle signaling via Socket.io and m
       vercellink: "https://fusion-frontend-omega.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/Fusion-frontend",
       backendRepo: "https://github.com/yashwanth535/Fusion-backend",
-      type: "minor",
+      type: "Side Projects",
       stack: ["React", "Express", "MongoDB"],
       body: `Flavour Fusion is a social cooking platform built on the MERN stack with Tailwind CSS for styling. Users can create accounts, post recipes with images, tag ingredients, and browse a personalized feed powered by keyword-based searches. The frontend uses React Context for global state and React Router for client-side navigation.
 
@@ -90,50 +103,38 @@ The backend features RESTful APIs in Express with JWT-based authentication and r
       vercellink: "https://moneymind-frontend.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/MoneyMind-frontend",
       backendRepo: "https://github.com/yashwanth535/MoneyMind-backend",
-      type: "minor",
+      type: "Side Projects",
       stack: ["React", "Express", "Tesseract.js"],
       body: `MoneyMind is a personal finance dashboard developed with React (Vite) on the frontend and Express + MongoDB on the backend. It provides expense tracking, budget setup, and savings goals visualization. We integrated Tesseract.js for OCR scanning of receipts so users can snap a photo and automatically log transactions.
 
 The backend offers REST endpoints secured with JWT authentication, and data analytics endpoints that calculate monthly spend breakdowns. We added CSV export and PDF report generation, as well as integration with Chart.js for interactive spending charts.`,
     },
-    {
-      name: "Kriya",
-      description: "Monitor the uptime and response time of your favorite URLs.",
-      link: "https://kriya.yashwanth.online",
-      vercellink: "https://kriya-frontend-ten.vercel.app/",
-      frontendRepo: "https://github.com/yashwanth535/Kriya-frontend",
-      backendRepo: "https://github.com/yashwanth535/Kriya-backend",
-      type: "minor",
-      stack: ["Node.js", "node-cron", "Socket.io"],
-      body: `Kriya is a Node.js + Express monitoring tool with a React frontend built on Vite. It allows users to register URLs they want tracked, and runs scheduled health checks using node-cron on the backend to ping these endpoints at configurable intervals. We stored uptime/response metrics in MongoDB and expose them via REST APIs, which power a dynamic dashboard showing historical graphs.
-
-To deliver near real-time alerts, Kriya uses Socket.io for WebSocket notifications: when an endpoint goes down or exceeds a response threshold, users immediately see toast alerts on the frontend and can opt into email notifications.`,
-    },
+    
     {
       name: "SkyWatch",
       description: "A weather monitoring and alert system for your local area.",
       link: "https://skywatch.yashwanth.online/",
       vercellink: "https://skywatch.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/SkyWatch",
-      type: "minor",
+      type: "Side Projects",
       stack: ["React", "OpenWeatherMap API"],
       body: `SkyWatch is a React app that consumes OpenWeatherMap's public APIs to display current conditions, hourly forecasts, and 7-day outlooks. We implemented geolocation detection and allow users to save multiple locations. The UI leverages Tailwind CSS for a clean responsive design and Chart.js for rainfall and temperature graphs.
 
 For alerts, SkyWatch uses browser push notifications: when temperature or precipitation exceed user-defined thresholds, a service worker sends real-time alerts.`,
     },
-    {
-      name: "Dispensary Management System",
-      description:
-        "Streamlines patient records, medicine inventory, and appointment tracking for efficient dispensary operations.",
-      link: "https://dispensarymanagement.yashwanth.online/",
-      cloudflarelink: "https://patient-prescription.pages.dev/",
-      frontendRepo: "https://github.com/yashwanth535/patient-prescription",
-      type: "minor",
-      stack: ["React", "Redux Toolkit", "Express"],
-      body: `The Dispensary Management System is a MERN-stack application designed for pharmacies to manage patient profiles, prescription histories, and medication stock. The React frontend provides form-based data entry for new prescriptions and real-time inventory levels. We used Redux Toolkit for state management and React Query for server-state syncing.
+//     {
+//       name: "Dispensary Management System",
+//       description:
+//         "Streamlines patient records, medicine inventory, and appointment tracking for efficient dispensary operations.",
+//       link: "https://dispensarymanagement.yashwanth.online/",
+//       cloudflarelink: "https://patient-prescription.pages.dev/",
+//       frontendRepo: "https://github.com/yashwanth535/patient-prescription",
+//       type: "Side Projects",
+//       stack: ["React", "Redux Toolkit", "Express"],
+//       body: `The Dispensary Management System is a MERN-stack application designed for pharmacies to manage patient profiles, prescription histories, and medication stock. The React frontend provides form-based data entry for new prescriptions and real-time inventory levels. We used Redux Toolkit for state management and React Query for server-state syncing.
 
-On the backend, Node.js and Express serve RESTful APIs with JWT authentication for pharmacists and staff roles. MongoDB stores patient and prescription data, and we built endpoints for appointment scheduling and automated low-stock alerts.`,
-    },
+// On the backend, Node.js and Express serve RESTful APIs with JWT authentication for pharmacists and staff roles. MongoDB stores patient and prescription data, and we built endpoints for appointment scheduling and automated low-stock alerts.`,
+//     },
   ];
 
   const experience = [
@@ -496,7 +497,7 @@ On the backend, Node.js and Express serve RESTful APIs with JWT authentication f
                 {/* Major / Minor toggle */}
                 <div className="flex justify-center mb-6 sm:mb-8">
                   <div className="inline-flex rounded-full border border-[#1a2233] bg-[#0d1220] p-1 font-code text-sm">
-                    {["major", "minor"].map((type) => (
+                    {["Featured Projects", "Side Projects"].map((type) => (
                       <button
                         key={type}
                         onClick={() => setProjectFilter(type)}
