@@ -21,11 +21,11 @@ const Portfolio = () => {
 
   const majorProjects = [
     {
-      name: "CastPlayer (Ongoing)",
+      name: "zevio (Ongoing)",
       description:
         "A local media player and web-based casting system for streaming and controlling videos across devices.",
-      link: "https://castplayer.yashwanth.online",
-      githubRepo: "https://github.com/your-username/CastPlayer",
+      link: "https://zevio.yashwanth.online",
+      githubRepo: "https://github.com/yashwanth535/zevio",
       type: "major",
       stack: [
         "Kotlin",
@@ -62,7 +62,7 @@ On the backend, we built RESTful APIs in Express.js with JWT authentication for 
       vercellink: "https://insharex-frontend.vercel.app/",
       frontendRepo: "https://github.com/yashwanth535/InShareX-frontend",
       backendRepo: "https://github.com/yashwanth535/InShareX-backend",
-      type: "major",
+      type: "minor",
       stack: ["React", "WebRTC", "Socket.io"],
       body: `InShareX is a peer-to-peer file sharing service built with React, WebRTC, and WebSockets. The frontend implements chunked file transfer using the browser's WebRTC data channels for direct browser-to-browser transfers, and falls back to a secure Express-based relay server when peers cannot connect directly. A chat overlay lets users communicate during transfers, and transfer progress is tracked with live updates.
 
